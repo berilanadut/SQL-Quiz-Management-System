@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% block content %}
+    <div class="page-heading">
+        <div>
+            <span class="eyebrow">
+                YOUR LEARNING SPACE
+            </span>
+            <h1>
+                Hello, {{ current_user.first_name }}
+                <span class="wave">
+                    ✦
+                </span>
+            </h1>
+            <p>
+                Choose a session and start your quiz when you are ready.
+            </p>
+        </div>
+        <span class="pill neutral">
+            {{ quizzes|length }} sessions
+        </span>
+    </div>
+    <div class="banner">
+        <span class="banner-icon">
+            ◷
+        </span>
+        <div>
+            <strong>
+                Take your time. Keep an eye on the clock.
+            </strong>
+            <p>
+                Your timer starts when you begin. Your saved answers and deadline stay the same after a page refresh.
+            </p>
+        </div>
+    </div>
+    <div class="quiz-grid">
+        {% for quiz in quizzes %}
+            <article class="quiz-card">
+                <div class="card-top">
+                    <span class="course-icon">
+                        {{ '%02d'|format(loop.index) }}
+                    </span>
+                    <span class="pill {{ quiz.availability }}">
+                        {{ quiz.label }}
+                    </span>
+                </div>
+                <h2>
+                    {{ quiz.title }}
+                </h2>
+                <div class="quiz-meta">
+                    <span>
+                        ≡ {{ quiz.question_count }} questions
+                    </span>
+                    <span>
+                        ◷ {{ quiz.duration_minutes or '—' }} minutes
+                    </span>
+                </div>
+                <div class="schedule-info">
+                    <div>
+                        <span>
+                            Opens
+                        </span>
+                        <strong>
+                            {{ quiz.opens_at|localdate }}
+                        </strong>
+                    </div>
+                    <div>
+                        <span>
+                            Closes
+                        </span>
+                        <strong>
+                            {{ quiz.closes_at|localdate }}
+                        </strong>
+                    </div>
+                </div>
+                {% if quiz.attempt %}
+                    {% if quiz.attempt.submitted_at is not none %}
+                        <a class="button secondary wide" href="{{ url_for('result', attempt_id=quiz.attempt.attempt_id) }}">
+                            View my result
+                            <span>
+                                ↗
+                            </span>
+                        </a>
+                    {% else %}
+                        <a class="button primary wide" href="{{ url_for('exam', attempt_id=quiz.attempt.attempt_id) }}">
+                            Resume quiz
+                            <span>
+                                →
+                            </span>
+                        </a>
+                    {% endif %}
+                {% elif quiz.availability == 'open' and quiz.question_count %}
+                    <form method="post" action="{{ url_for('start_exam', session_id=quiz.session_id) }}">
+                        <input type="hidden" name="csrf" value="{{ csrf }}">
+                        <button class="button primary wide" type="submit">
+                            Start quiz
+                            <span>
+                                →
+                            </span>
+                        </button>
+                    </form>
+                    <p class="card-footnote">
+                        One attempt per session · Your deadline cannot exceed closing time.
+                    </p>
+                {% else %}
+                    <button class="button disabled wide" disabled>
+                        {{ 'Waiting for opening time' if quiz.availability == 'upcoming' else 'Session closed' if quiz.availability == 'closed' else 'Waiting for a schedule' }}
+                    </button>
+                {% endif %}
+            </article>
+        {% else %}
+            <div class="empty-state">
+                No sessions yet. New sessions will appear here when your administrator adds them.
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

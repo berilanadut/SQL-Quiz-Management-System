@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="csrf-token" content="{{ csrf }}">
+        <title>
+            {% block title %}
+                Quiz Campus
+            {% endblock %}
+        </title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+        {% block head %}
+        {% endblock %}
+    </head>
+    <body class="{% if not admin and not current_user %}auth-body{% endif %}">
+        {% if admin or current_user %}
+            <aside class="sidebar">
+                <a href="{{ url_for('index') }}" class="brand">
+                    <span class="brand-icon">
+                        Q
+                    </span>
+                    Quiz Campus
+                    <span class="brand-dot">
+                        .
+                    </span>
+                </a>
+                <span class="nav-label">
+                    {{ 'ADMIN SPACE' if admin else 'STUDENT SPACE' }}
+                </span>
+                <nav>
+                    {% if admin %}
+                        <a class="{{ 'active' if request.endpoint == 'admin_dashboard' }}" href="{{ url_for('admin_dashboard') }}">
+                            <span>
+                                ▦
+                            </span>
+                            Overview
+                        </a>
+                        <a class="{{ 'active' if request.endpoint == 'admin_users' }}" href="{{ url_for('admin_users') }}">
+                            <span>
+                                ♙
+                            </span>
+                            Users
+                        </a>
+                        <a class="{{ 'active' if request.endpoint == 'admin_questions' }}" href="{{ url_for('admin_questions') }}">
+                            <span>
+                                ≡
+                            </span>
+                            Question bank
+                        </a>
+                        <a class="{{ 'active' if request.endpoint == 'password' }}" href="{{ url_for('password') }}">
+                            <span>
+                                ⚙
+                            </span>
+                            Password settings
+                        </a>
+                    {% else %}
+                        <a class="active" href="{{ url_for('student_dashboard') }}">
+                            <span>
+                                ▦
+                            </span>
+                            Quiz sessions
+                        </a>
+                    {% endif %}
+                </nav>
+                <div class="sidebar-bottom">
+                    <span class="avatar">
+                        {{ 'A' if admin else current_user.first_name[0] }}
+                    </span>
+                    <div>
+                        <strong>
+                            {{ 'Administrator' if admin else current_user.first_name }}
+                        </strong>
+                        <small>
+                            {{ 'Quiz management' if admin else current_user.student_number }}
+                        </small>
+                    </div>
+                </div>
+                <form method="post" action="{{ url_for('logout') }}">
+                    <input type="hidden" name="csrf" value="{{ csrf }}">
+                    <button class="logout" type="submit">
+                        Sign out ↗
+                    </button>
+                </form>
+            </aside>
+        {% endif %}
+        <main class="{% if admin or current_user %}main{% else %}auth-main{% endif %}">
+            {% if admin or current_user %}
+                <header class="topbar">
+                    <span>
+                        {{ 'Admin dashboard' if admin else 'Learn, try, grow.' }}
+                    </span>
+                    <span class="timezone">
+                        ◷ Istanbul time · UTC+3
+                    </span>
+                </header>
+            {% endif %}
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div role="alert" class="notice {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+        {% block content %}
+        {% endblock %}
+    </main>
+    {% block scripts %}
+    {% endblock %}
+</body>
+</html>

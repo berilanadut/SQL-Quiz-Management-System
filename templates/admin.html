@@ -1,0 +1,217 @@
+{% extends 'base.html' %}
+{% block content %}
+    <div class="page-heading">
+        <div>
+            <span class="eyebrow">
+                EVERYTHING IN ONE PLACE
+            </span>
+            <h1>
+                Your quiz overview
+            </h1>
+            <p>
+                Set schedules, track participation, and review results.
+            </p>
+        </div>
+        <a class="button secondary" href="#new-session">
+            + New session
+        </a>
+    </div>
+    <div class="stat-grid">
+        {% for key,label,icon in [('users','Registered users','♙'),('questions','Question bank','≡'),('sessions','Quiz sessions','▦'),('quiz_attempts','Quiz attempts','✓')] %}
+            <div class="stat-card">
+                <span class="stat-icon">
+                    {{ icon }}
+                </span>
+                <span class="muted">
+                    {{ label }}
+                </span>
+                <strong>
+                    {{ counts[key] }}
+                </strong>
+            </div>
+        {% endfor %}
+    </div>
+    <div class="section-heading">
+        <h2>
+            Sessions
+        </h2>
+        <span class="muted">
+            You control the schedule and duration
+        </span>
+    </div>
+    <div class="panel table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>
+                        Session
+                    </th>
+                    <th>
+                        Availability
+                    </th>
+                    <th>
+                        Date range
+                    </th>
+                    <th>
+                        Duration / questions
+                    </th>
+                    <th>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for quiz in quizzes %}
+                    <tr>
+                        <td>
+                            <strong>
+                                {{ quiz.title }}
+                            </strong>
+                            <small>
+                                #{{ quiz.session_id }}
+                            </small>
+                        </td>
+                        <td>
+                            <span class="pill {{ quiz.availability }}">
+                                {{ quiz.label }}
+                            </span>
+                        </td>
+                        <td>
+                            {{ quiz.opens_at|localdate }}
+                            <small>
+                                {{ quiz.closes_at|localdate }}
+                            </small>
+                        </td>
+                        <td>
+                            {{ quiz.duration_minutes or '—' }} min
+                            <small>
+                                {{ quiz.question_count }} questions
+                            </small>
+                        </td>
+                        <td>
+                            <a class="text-link" href="{{ url_for('admin_session', session_id=quiz.session_id) }}">
+                                Edit →
+                            </a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="section-heading">
+        <h2>
+            Live participation and results
+        </h2>
+        <button class="button secondary small" onclick="location.reload()">
+            ↻ Refresh
+        </button>
+    </div>
+    <div class="panel table-wrap" id="live-results">
+        <table>
+            <thead>
+                <tr>
+                    <th>
+                        Student
+                    </th>
+                    <th>
+                        Session
+                    </th>
+                    <th>
+                        Started
+                    </th>
+                    <th>
+                        Progress
+                    </th>
+                    <th>
+                        Status / result
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for attempt in attempts %}
+                    <tr>
+                        <td>
+                            <strong>
+                                {{ attempt.first_name }} {{ attempt.last_name }}
+                            </strong>
+                            <small>
+                                {{ attempt.student_number }}
+                            </small>
+                        </td>
+                        <td>
+                            {{ attempt.title }}
+                        </td>
+                        <td>
+                            {{ attempt.started_at|localdate }}
+                        </td>
+                        <td>
+                            {{ attempt.answered }} / {{ attempt.total }}
+                            <div class="progress-track">
+                                <span style="width:{{ 100 * attempt.answered / attempt.total if attempt.total else 0 }}%">
+                                </span>
+                            </div>
+                        </td>
+                        <td>
+                            {% if attempt.submitted_at is not none %}
+                                <span class="pill neutral">
+                                    Completed
+                                </span>
+                                <small>
+                                    {{ attempt.score.correct }} correct · {{ attempt.score.wrong }} incorrect · {{ attempt.score.blank }} blank
+                                </small>
+                            {% else %}
+                                <span class="pill open">
+                                    In progress
+                                </span>
+                                <small>
+                                    Deadline: {{ attempt.deadline|localdate }}
+                                </small>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="empty-cell">
+                            No students have started a quiz through the app yet. The first attempt will appear here.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <p class="muted small-text">
+        The original 1,688 sample answers are preserved. This table shows only attempts made through the app and refreshes every 15 seconds.
+    </p>
+    <section class="panel form-panel" id="new-session">
+        <h2>
+            Create a new session
+        </h2>
+        <p class="muted">
+            Start with a title, then choose questions and set the schedule.
+        </p>
+        <form class="inline-form" method="post" action="{{ url_for('new_session') }}">
+            <input type="hidden" name="csrf" value="{{ csrf }}">
+            <label class="grow">
+                Session title
+                <input name="title" placeholder="e.g. SQL Knowledge — Midterm" required maxlength="200">
+            </label>
+            <button class="button primary">
+                Create session →
+            </button>
+        </form>
+    </section>
+{% endblock %}
+{% block scripts %}
+    <script>
+        setInterval(async () => {
+            if (document.hidden) return;
+            try {
+                const response = await fetch(location.href);
+                const html = new DOMParser().parseFromString(await response.text(), 'text/html');
+                const fresh = html.getElementById('live-results');
+                if (fresh) {
+                    document.getElementById('live-results').innerHTML = fresh.innerHTML;
+                }
+            } catch (e) {}
+        }, 15000);
+    </script>
+{% endblock %}

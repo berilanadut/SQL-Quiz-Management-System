@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% block content %}
+    <div class="page-heading">
+        <div>
+            <span class="eyebrow">
+                STUDENT MANAGEMENT
+            </span>
+            <h1>
+                Users
+            </h1>
+            <p>
+                View existing students and add new ones.
+            </p>
+        </div>
+        <span class="pill neutral">
+            {{ users|length }} records shown
+        </span>
+    </div>
+    <div class="split-layout">
+        <section class="panel form-panel">
+            <h2>
+                New user
+            </h2>
+            <p class="muted">
+                The student number will be used to sign in.
+            </p>
+            <form method="post" class="stack">
+                <input type="hidden" name="csrf" value="{{ csrf }}">
+                <label>
+                    Student number
+                    <input name="student_number" required maxlength="100">
+                </label>
+                <label>
+                    First name
+                    <input name="first_name" required maxlength="100">
+                </label>
+                <label>
+                    Last name
+                    <input name="last_name" required maxlength="100">
+                </label>
+                <button class="button primary">
+                    + Add user
+                </button>
+            </form>
+        </section>
+        <section>
+            <form class="search" method="get">
+                <input aria-label="Search users" name="q" value="{{ search }}" placeholder="Search by name or student number…">
+                <button class="button secondary">
+                    Search
+                </button>
+            </form>
+            <div class="panel table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>
+                                Student
+                            </th>
+                            <th>
+                                Student number
+                            </th>
+                            <th>
+                                Registered at
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in users %}
+                            <tr>
+                                <td>
+                                    <strong>
+                                        {{ user.first_name }} {{ user.last_name }}
+                                    </strong>
+                                </td>
+                                <td>
+                                    {{ user.student_number }}
+                                </td>
+                                <td>
+                                    {{ user.created_at }}
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="3" class="empty-cell">
+                                    No users match your search.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+{% endblock %}

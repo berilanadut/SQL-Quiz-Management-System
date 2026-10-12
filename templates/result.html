@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block content %}
+    <div class="result-wrap">
+        <span class="result-icon">
+            ✓
+        </span>
+        <span class="eyebrow">
+            QUIZ COMPLETED
+        </span>
+        <h1>
+            Well done, {{ current_user.first_name }}.
+        </h1>
+        <p class="muted">
+            {{ attempt.title }}
+        </p>
+        <div class="result-score">
+            <strong>
+                {{ score.correct }}
+            </strong>
+            <span>
+                / {{ score.total }} points
+            </span>
+        </div>
+        <div class="result-stats">
+            <div>
+                <strong class="green">
+                    {{ score.correct }}
+                </strong>
+                <span>
+                    Correct
+                </span>
+            </div>
+            <div>
+                <strong class="red">
+                    {{ score.wrong }}
+                </strong>
+                <span>
+                    Incorrect
+                </span>
+            </div>
+            <div>
+                <strong>
+                    {{ score.blank }}
+                </strong>
+                <span>
+                    Blank / unanswered
+                </span>
+            </div>
+        </div>
+        <p class="muted small-text">
+            Completed: {{ attempt.submitted_at|localdate }}
+            <br>
+            Correct answers earn 1 point. Incorrect and blank answers earn 0 points.
+            <br>
+            You have used your attempt for this session.
+        </p>
+        <a class="button primary" href="{{ url_for('student_dashboard') }}">
+            Back to my sessions →
+        </a>
+    </div>
+{% endblock %}

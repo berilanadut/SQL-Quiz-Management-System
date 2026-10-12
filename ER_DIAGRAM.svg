@@ -1,0 +1,346 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="2190" viewBox="0 0 1800 2190" role="img" aria-labelledby="title description">
+  <title id="title">Quiz Campus: complete database relationship diagram</title>
+  <desc id="description">Eleven database tables. Six core tables and five web interface tables. Gray reference boxes in the web section refer to existing core tables; they are not additional tables. Arrows point from referenced records to dependent records.</desc>
+  <rect x="0" y="0" width="1800" height="2190" fill="#f7f9fc" rx="0" />
+  <text x="80" y="65" fill="#345ce9" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">QUIZ CAMPUS</text>
+  <text x="80" y="110" fill="#28394e" font-family="Arial, sans-serif" font-size="35" font-weight="700" text-anchor="start">Database relationship diagram</text>
+  <text x="80" y="142" fill="#7b899c" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">11 tables · 6 core tables + 5 web tables · SQLite</text>
+  <text x="80" y="202" fill="#28394e" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">01  CORE QUIZ MODEL</text>
+  <polyline points="300,496 300,630" fill="none" stroke="#8d9bb0" stroke-width="2" stroke-linejoin="round" />
+  <polygon points="300,630 295.0,620.0 305.0,620.0" fill="#8d9bb0" />
+  <rect x="360.0" y="564" width="60.0" height="23" fill="#f7f9fc" rx="3" />
+  <text x="390" y="580" fill="#68788f" font-family="Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle">submits</text>
+  <text x="308.0" y="508.0" fill="#68788f" font-family="Arial, sans-serif" font-size="11" font-weight="400" text-anchor="start">1</text>
+  <text x="308.0" y="598.0" fill="#68788f" font-family="Arial, sans-serif" font-size="11" font-weight="400" text-anchor="start">0..N</text>
+  <polyline points="900,520 900,630" fill="none" stroke="#8d9bb0" stroke-width="2" stroke-linejoin="round" />
+  <polygon points="900,630 895.0,620.0 905.0,620.0" fill="#8d9bb0" />
+  <rect x="953.5" y="564" width="63.0" height="23" fill="#f7f9fc" rx="3" />
+  <text x="985" y="580" fill="#68788f" font-family="Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle">contains</text>
+  <text x="908.0" y="532.0" fill="#68788f" font-family="Arial, sans-serif" font-size="11" font-weight="400" text-anchor="start">1</text>
+  <text x="908.0" y="598.0" fill="#68788f" font-family="Arial, sans-serif" font-size="11" font-weight="400" text-anchor="start">0..N</text>
+  <polyline points="1500,388 1500,630" fill="none" stroke="#8d9bb0" stroke-width="2" stroke-linejoin="round" />
+  <polygon points="1500,630 1495.0,620.0 1505.0,620.0" fill="#8d9bb0" />
+  <rect x="1544.5" y="514" width="81.0" height="23" fill="#f7f9fc" rx="3" />
+  <text x="1585" y="530" fill="#68788f" font-family="Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle">has options</text>
+  <text x="1508.0" y="400.0" fill="#68788f" font-family="Arial, sans-serif" font-size="11" font-weight="400" text-anchor="start">1</text>
+  <text x="1508.0" y="598.0" fill="#68788f" font-family="Arial, sans-serif" font-size="11" font-weight="400" text-anchor="start">0..N</text>
+  <polyline points="1280,330 1200,330 1200,700 1120,700" fill="none" stroke="#8d9bb0" stroke-width="2" stroke-linejoin="round" />
+  <polygon points="1120,700 1130.0,695.0 1130.0,705.0" fill="#8d9bb0" />
+  <rect x="1159.5" y="524" width="81.0" height="23" fill="#f7f9fc" rx="3" />
+  <text x="1200" y="540" fill="#68788f" font-family="Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle">assigned to</text>
+  <text x="1268.0" y="322.0" fill="#68788f" font-family="Arial, sans-serif" font-size="11" font-weight="400" text-anchor="start">1</text>
+  <text x="1152.0" y="692.0" fill="#68788f" font-family="Arial, sans-serif" font-size="11" font-weight="400" text-anchor="start">0..N</text>
+  <polyline points="680,730 520,730" fill="none" stroke="#8d9bb0" stroke-width="2" stroke-linejoin="round" />
+  <polygon points="520,730 530.0,725.0 530.0,735.0" fill="#8d9bb0" />
+  <rect x="524.5" y="684" width="151.0" height="23" fill="#f7f9fc" rx="3" />
+  <text x="600" y="700" fill="#68788f" font-family="Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle">valid session / question</text>
+  <text x="668.0" y="722.0" fill="#68788f" font-family="Arial, sans-serif" font-size="11" font-weight="400" text-anchor="start">1</text>
+  <text x="552.0" y="722.0" fill="#68788f" font-family="Arial, sans-serif" font-size="11" font-weight="400" text-anchor="start">0..N</text>
+  <polyline points="1500,900 1500,1015 300,1015 300,928" fill="none" stroke="#8d9bb0" stroke-width="2" stroke-linejoin="round" />
+  <polygon points="300,928 305.0,938.0 295.0,938.0" fill="#8d9bb0" />
+  <rect x="820.5" y="992" width="159.0" height="23" fill="#f7f9fc" rx="3" />
+  <text x="900" y="1008" fill="#68788f" font-family="Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle">selected option (optional)</text>
+  <text x="1508.0" y="912.0" fill="#68788f" font-family="Arial, sans-serif" font-size="11" font-weight="400" text-anchor="start">0..1</text>
+  <text x="308.0" y="944.0" fill="#68788f" font-family="Arial, sans-serif" font-size="11" font-weight="400" text-anchor="start">0..N</text>
+  <rect x="80" y="250" width="440" height="246" fill="#ffffff" rx="12" stroke="#d8e1ec" stroke-width="1" />
+  <rect x="80" y="250" width="440" height="48" fill="#487b78" rx="12" />
+  <rect x="80" y="285" width="440" height="13" fill="#487b78" rx="0" />
+  <text x="98" y="281" fill="#ffffff" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">USERS</text>
+  <rect x="81" y="303" width="438" height="27" fill="#f6f8fc" rx="0" />
+  <text x="97" y="322" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">user_id</text>
+  <text x="369" y="322" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">INTEGER</text>
+  <text x="502" y="322" fill="#487b78" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end">PK</text>
+  <text x="97" y="350" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">student_number</text>
+  <text x="369" y="350" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">TEXT</text>
+  <text x="502" y="350" fill="#487b78" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end">UK</text>
+  <rect x="81" y="359" width="438" height="27" fill="#f6f8fc" rx="0" />
+  <text x="97" y="378" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">first_name</text>
+  <text x="369" y="378" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">TEXT</text>
+  <text x="502" y="378" fill="#487b78" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end" />
+  <text x="97" y="406" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">last_name</text>
+  <text x="369" y="406" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">TEXT</text>
+  <text x="502" y="406" fill="#487b78" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end" />
+  <rect x="81" y="415" width="438" height="27" fill="#f6f8fc" rx="0" />
+  <text x="97" y="434" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">created_at</text>
+  <text x="369" y="434" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">TEXT</text>
+  <text x="502" y="434" fill="#487b78" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end" />
+  <text x="97" y="468" fill="#6e7c90" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">UNIQUE: student_number</text>
+  <rect x="680" y="250" width="440" height="270" fill="#ffffff" rx="12" stroke="#d8e1ec" stroke-width="1" />
+  <rect x="680" y="250" width="440" height="48" fill="#b07a43" rx="12" />
+  <rect x="680" y="285" width="440" height="13" fill="#b07a43" rx="0" />
+  <text x="698" y="281" fill="#ffffff" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">SESSIONS</text>
+  <rect x="681" y="303" width="438" height="27" fill="#f6f8fc" rx="0" />
+  <text x="697" y="322" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">session_id</text>
+  <text x="969" y="322" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">INTEGER</text>
+  <text x="1102" y="322" fill="#b07a43" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end">PK</text>
+  <text x="697" y="350" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">title</text>
+  <text x="969" y="350" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">TEXT</text>
+  <text x="1102" y="350" fill="#b07a43" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end">UK</text>
+  <rect x="681" y="359" width="438" height="27" fill="#f6f8fc" rx="0" />
+  <text x="697" y="378" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">status</text>
+  <text x="969" y="378" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">TEXT</text>
+  <text x="1102" y="378" fill="#b07a43" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end" />
+  <text x="697" y="406" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">start_time</text>
+  <text x="969" y="406" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">TEXT</text>
+  <text x="1102" y="406" fill="#b07a43" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end" />
+  <rect x="681" y="415" width="438" height="27" fill="#f6f8fc" rx="0" />
+  <text x="697" y="434" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">end_time</text>
+  <text x="969" y="434" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">TEXT</text>
+  <text x="1102" y="434" fill="#b07a43" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end" />
+  <text x="697" y="468" fill="#6e7c90" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">UNIQUE: title</text>
+  <text x="697" y="492" fill="#6e7c90" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">CHECK: lifecycle status and timestamps</text>
+  <rect x="1280" y="250" width="440" height="138" fill="#ffffff" rx="12" stroke="#d8e1ec" stroke-width="1" />
+  <rect x="1280" y="250" width="440" height="48" fill="#487b78" rx="12" />
+  <rect x="1280" y="285" width="440" height="13" fill="#487b78" rx="0" />
+  <text x="1298" y="281" fill="#ffffff" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">QUESTIONS</text>
+  <rect x="1281" y="303" width="438" height="27" fill="#f6f8fc" rx="0" />
+  <text x="1297" y="322" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">question_id</text>
+  <text x="1569" y="322" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">INTEGER</text>
+  <text x="1702" y="322" fill="#487b78" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end">PK</text>
+  <text x="1297" y="350" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">question_text</text>
+  <text x="1569" y="350" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">TEXT</text>
+  <text x="1702" y="350" fill="#487b78" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end" />
+  <rect x="80" y="630" width="440" height="298" fill="#ffffff" rx="12" stroke="#d8e1ec" stroke-width="1" />
+  <rect x="80" y="630" width="440" height="48" fill="#626db2" rx="12" />
+  <rect x="80" y="665" width="440" height="13" fill="#626db2" rx="0" />
+  <text x="98" y="661" fill="#ffffff" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">ANSWERS</text>
+  <rect x="81" y="683" width="438" height="27" fill="#f6f8fc" rx="0" />
+  <text x="97" y="702" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">answer_id</text>
+  <text x="369" y="702" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">INTEGER</text>
+  <text x="502" y="702" fill="#626db2" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end">PK</text>
+  <text x="97" y="730" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">user_id</text>
+  <text x="369" y="730" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">INTEGER</text>
+  <text x="502" y="730" fill="#626db2" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end">FK</text>
+  <rect x="81" y="739" width="438" height="27" fill="#f6f8fc" rx="0" />
+  <text x="97" y="758" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">session_id</text>
+  <text x="369" y="758" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">INTEGER</text>
+  <text x="502" y="758" fill="#626db2" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end">FK</text>
+  <text x="97" y="786" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">question_id</text>
+  <text x="369" y="786" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">INTEGER</text>
+  <text x="502" y="786" fill="#626db2" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end">FK</text>
+  <rect x="81" y="795" width="438" height="27" fill="#f6f8fc" rx="0" />
+  <text x="97" y="814" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">selected_option_id</text>
+  <text x="369" y="814" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">INTEGER</text>
+  <text x="502" y="814" fill="#626db2" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end">FK</text>
+  <text x="97" y="842" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">answered_at</text>
+  <text x="369" y="842" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">TEXT</text>
+  <text x="502" y="842" fill="#626db2" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end" />
+  <text x="97" y="876" fill="#6e7c90" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">UNIQUE: (user_id, session_id, question_id)</text>
+  <text x="97" y="900" fill="#6e7c90" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">Selected option may be NULL</text>
+  <rect x="680" y="630" width="440" height="214" fill="#ffffff" rx="12" stroke="#d8e1ec" stroke-width="1" />
+  <rect x="680" y="630" width="440" height="48" fill="#487b78" rx="12" />
+  <rect x="680" y="665" width="440" height="13" fill="#487b78" rx="0" />
+  <text x="698" y="661" fill="#ffffff" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">SESSION_QUESTIONS</text>
+  <rect x="681" y="683" width="438" height="27" fill="#f6f8fc" rx="0" />
+  <text x="697" y="702" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">session_id</text>
+  <text x="969" y="702" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">INTEGER</text>
+  <text x="1102" y="702" fill="#487b78" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end">PK,FK</text>
+  <text x="697" y="730" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">question_id</text>
+  <text x="969" y="730" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">INTEGER</text>
+  <text x="1102" y="730" fill="#487b78" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end">PK,FK</text>
+  <rect x="681" y="739" width="438" height="27" fill="#f6f8fc" rx="0" />
+  <text x="697" y="758" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">question_order</text>
+  <text x="969" y="758" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">INTEGER</text>
+  <text x="1102" y="758" fill="#487b78" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end" />
+  <text x="697" y="792" fill="#6e7c90" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">PK: (session_id, question_id)</text>
+  <text x="697" y="816" fill="#6e7c90" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">UNIQUE: (session_id, question_order)</text>
+  <rect x="1280" y="630" width="440" height="270" fill="#ffffff" rx="12" stroke="#d8e1ec" stroke-width="1" />
+  <rect x="1280" y="630" width="440" height="48" fill="#487b78" rx="12" />
+  <rect x="1280" y="665" width="440" height="13" fill="#487b78" rx="0" />
+  <text x="1298" y="661" fill="#ffffff" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">QUESTION_OPTIONS</text>
+  <rect x="1281" y="683" width="438" height="27" fill="#f6f8fc" rx="0" />
+  <text x="1297" y="702" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">option_id</text>
+  <text x="1569" y="702" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">INTEGER</text>
+  <text x="1702" y="702" fill="#487b78" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end">PK</text>
+  <text x="1297" y="730" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">question_id</text>
+  <text x="1569" y="730" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">INTEGER</text>
+  <text x="1702" y="730" fill="#487b78" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end">FK</text>
+  <rect x="1281" y="739" width="438" height="27" fill="#f6f8fc" rx="0" />
+  <text x="1297" y="758" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">option_label</text>
+  <text x="1569" y="758" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">TEXT</text>
+  <text x="1702" y="758" fill="#487b78" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end" />
+  <text x="1297" y="786" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">option_text</text>
+  <text x="1569" y="786" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">TEXT</text>
+  <text x="1702" y="786" fill="#487b78" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end" />
+  <rect x="1281" y="795" width="438" height="27" fill="#f6f8fc" rx="0" />
+  <text x="1297" y="814" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">is_correct</text>
+  <text x="1569" y="814" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">INTEGER</text>
+  <text x="1702" y="814" fill="#487b78" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end" />
+  <text x="1297" y="848" fill="#6e7c90" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">UNIQUE: (question_id, option_label)</text>
+  <text x="1297" y="872" fill="#6e7c90" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">At most one correct option per question</text>
+  <text x="80" y="1060" fill="#6e7c90" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">Sample answers remain in ANSWERS. Its two composite foreign keys enforce the session-question and question-option links.</text>
+  <rect x="80" y="1090" width="1640" height="1" fill="#d8e1ec" rx="0" />
+  <text x="80" y="1140" fill="#28394e" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">02  WEB INTERFACE EXTENSION</text>
+  <text x="80" y="1171" fill="#7b899c" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">Gray boxes are references to the core tables above, not additional tables.</text>
+  <polyline points="820,1252 820,1305" fill="none" stroke="#8d9bb0" stroke-width="2" stroke-linejoin="round" />
+  <polygon points="820,1305 815.0,1295.0 825.0,1295.0" fill="#8d9bb0" />
+  <text x="828.0" y="1264.0" fill="#68788f" font-family="Arial, sans-serif" font-size="11" font-weight="400" text-anchor="start">1</text>
+  <text x="828.0" y="1273.0" fill="#68788f" font-family="Arial, sans-serif" font-size="11" font-weight="400" text-anchor="start">0..1</text>
+  <polyline points="1380,1252 1380,1305" fill="none" stroke="#8d9bb0" stroke-width="2" stroke-linejoin="round" />
+  <polygon points="1380,1305 1375.0,1295.0 1385.0,1295.0" fill="#8d9bb0" />
+  <text x="1388.0" y="1264.0" fill="#68788f" font-family="Arial, sans-serif" font-size="11" font-weight="400" text-anchor="start">1</text>
+  <text x="1388.0" y="1273.0" fill="#68788f" font-family="Arial, sans-serif" font-size="11" font-weight="400" text-anchor="start">0..N</text>
+  <polyline points="1630,1252 1630,1305" fill="none" stroke="#8d9bb0" stroke-width="2" stroke-linejoin="round" />
+  <polygon points="1630,1305 1625.0,1295.0 1635.0,1295.0" fill="#8d9bb0" />
+  <text x="1638.0" y="1264.0" fill="#68788f" font-family="Arial, sans-serif" font-size="11" font-weight="400" text-anchor="start">1</text>
+  <text x="1638.0" y="1273.0" fill="#68788f" font-family="Arial, sans-serif" font-size="11" font-weight="400" text-anchor="start">0..N</text>
+  <polyline points="1280,1440 1200,1440 1200,1780 1120,1780" fill="none" stroke="#8d9bb0" stroke-width="2" stroke-linejoin="round" />
+  <polygon points="1120,1780 1130.0,1775.0 1130.0,1785.0" fill="#8d9bb0" />
+  <rect x="1133.0" y="1624" width="134.0" height="23" fill="#f7f9fc" rx="3" />
+  <text x="1200" y="1640" fill="#68788f" font-family="Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle">snapshots questions</text>
+  <text x="1268.0" y="1432.0" fill="#68788f" font-family="Arial, sans-serif" font-size="11" font-weight="400" text-anchor="start">1</text>
+  <text x="1152.0" y="1772.0" fill="#68788f" font-family="Arial, sans-serif" font-size="11" font-weight="400" text-anchor="start">0..N</text>
+  <polyline points="1120,1870 1280,1870" fill="none" stroke="#8d9bb0" stroke-width="2" stroke-linejoin="round" />
+  <polygon points="1280,1870 1270.0,1875.0 1270.0,1865.0" fill="#8d9bb0" />
+  <rect x="1142.5" y="1821" width="115.0" height="23" fill="#f7f9fc" rx="3" />
+  <text x="1200" y="1837" fill="#68788f" font-family="Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle">response for item</text>
+  <text x="1148.0" y="1862.0" fill="#68788f" font-family="Arial, sans-serif" font-size="11" font-weight="400" text-anchor="start">1</text>
+  <text x="1264.0" y="1862.0" fill="#68788f" font-family="Arial, sans-serif" font-size="11" font-weight="400" text-anchor="start">0..1</text>
+  <polyline points="780,2030 780,1998" fill="none" stroke="#8d9bb0" stroke-width="2" stroke-linejoin="round" />
+  <polygon points="780,1998 785.0,2008.0 775.0,2008.0" fill="#8d9bb0" />
+  <text x="788.0" y="2002.0" fill="#68788f" font-family="Arial, sans-serif" font-size="11" font-weight="400" text-anchor="start">1</text>
+  <text x="788.0" y="2014.0" fill="#68788f" font-family="Arial, sans-serif" font-size="11" font-weight="400" text-anchor="start">0..N</text>
+  <polyline points="1020,2030 1020,1998" fill="none" stroke="#8d9bb0" stroke-width="2" stroke-linejoin="round" />
+  <polygon points="1020,1998 1025.0,2008.0 1015.0,2008.0" fill="#8d9bb0" />
+  <text x="1028.0" y="2002.0" fill="#68788f" font-family="Arial, sans-serif" font-size="11" font-weight="400" text-anchor="start">1</text>
+  <text x="1028.0" y="2014.0" fill="#68788f" font-family="Arial, sans-serif" font-size="11" font-weight="400" text-anchor="start">0..N</text>
+  <polyline points="1500,2030 1500,1942" fill="none" stroke="#8d9bb0" stroke-width="2" stroke-linejoin="round" />
+  <polygon points="1500,1942 1505.0,1952.0 1495.0,1952.0" fill="#8d9bb0" />
+  <text x="1508.0" y="2002.0" fill="#68788f" font-family="Arial, sans-serif" font-size="11" font-weight="400" text-anchor="start">0..1</text>
+  <text x="1508.0" y="1958.0" fill="#68788f" font-family="Arial, sans-serif" font-size="11" font-weight="400" text-anchor="start">0..N</text>
+  <rect x="720" y="1210" width="200" height="42" fill="#eaf0f6" rx="7" stroke="#d8e1ec" stroke-width="1" />
+  <text x="820.0" y="1237" fill="#6e7c90" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">SESSIONS · REF</text>
+  <rect x="1280" y="1210" width="200" height="42" fill="#eaf0f6" rx="7" stroke="#d8e1ec" stroke-width="1" />
+  <text x="1380.0" y="1237" fill="#6e7c90" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">USERS · REF</text>
+  <rect x="1530" y="1210" width="190" height="42" fill="#eaf0f6" rx="7" stroke="#d8e1ec" stroke-width="1" />
+  <text x="1625.0" y="1237" fill="#6e7c90" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">SESSIONS · REF</text>
+  <rect x="680" y="2030" width="200" height="42" fill="#eaf0f6" rx="7" stroke="#d8e1ec" stroke-width="1" />
+  <text x="780.0" y="2057" fill="#6e7c90" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">QUESTIONS · REF</text>
+  <rect x="920" y="2030" width="200" height="42" fill="#eaf0f6" rx="7" stroke="#d8e1ec" stroke-width="1" />
+  <text x="1020.0" y="2057" fill="#6e7c90" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">QUESTION_OPTIONS · REF</text>
+  <rect x="1380" y="2030" width="240" height="42" fill="#eaf0f6" rx="7" stroke="#d8e1ec" stroke-width="1" />
+  <text x="1500.0" y="2057" fill="#6e7c90" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">QUESTION_OPTIONS · REF</text>
+  <rect x="80" y="1305" width="440" height="162" fill="#ffffff" rx="12" stroke="#d8e1ec" stroke-width="1" />
+  <rect x="80" y="1305" width="440" height="48" fill="#345ce9" rx="12" />
+  <rect x="80" y="1340" width="440" height="13" fill="#345ce9" rx="0" />
+  <text x="98" y="1336" fill="#ffffff" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">APP_SETTINGS</text>
+  <rect x="81" y="1358" width="438" height="27" fill="#f6f8fc" rx="0" />
+  <text x="97" y="1377" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">key</text>
+  <text x="369" y="1377" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">TEXT</text>
+  <text x="502" y="1377" fill="#345ce9" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end">PK</text>
+  <text x="97" y="1405" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">value</text>
+  <text x="369" y="1405" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">TEXT</text>
+  <text x="502" y="1405" fill="#345ce9" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end" />
+  <text x="97" y="1439" fill="#6e7c90" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">Application configuration; no foreign keys</text>
+  <rect x="680" y="1305" width="440" height="270" fill="#ffffff" rx="12" stroke="#d8e1ec" stroke-width="1" />
+  <rect x="680" y="1305" width="440" height="48" fill="#345ce9" rx="12" />
+  <rect x="680" y="1340" width="440" height="13" fill="#345ce9" rx="0" />
+  <text x="698" y="1336" fill="#ffffff" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">QUIZ_SCHEDULE</text>
+  <rect x="681" y="1358" width="438" height="27" fill="#f6f8fc" rx="0" />
+  <text x="697" y="1377" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">session_id</text>
+  <text x="969" y="1377" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">INTEGER</text>
+  <text x="1102" y="1377" fill="#345ce9" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end">PK,FK</text>
+  <text x="697" y="1405" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">opens_at</text>
+  <text x="969" y="1405" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">TEXT</text>
+  <text x="1102" y="1405" fill="#345ce9" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end" />
+  <rect x="681" y="1414" width="438" height="27" fill="#f6f8fc" rx="0" />
+  <text x="697" y="1433" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">closes_at</text>
+  <text x="969" y="1433" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">TEXT</text>
+  <text x="1102" y="1433" fill="#345ce9" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end" />
+  <text x="697" y="1461" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">duration_minutes</text>
+  <text x="969" y="1461" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">INTEGER</text>
+  <text x="1102" y="1461" fill="#345ce9" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end" />
+  <rect x="681" y="1470" width="438" height="27" fill="#f6f8fc" rx="0" />
+  <text x="697" y="1489" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">published</text>
+  <text x="969" y="1489" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">INTEGER</text>
+  <text x="1102" y="1489" fill="#345ce9" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end" />
+  <text x="697" y="1523" fill="#6e7c90" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">One schedule per session</text>
+  <text x="697" y="1547" fill="#6e7c90" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">CHECK: valid date range; duration 1–600 min</text>
+  <rect x="1280" y="1305" width="440" height="298" fill="#ffffff" rx="12" stroke="#d8e1ec" stroke-width="1" />
+  <rect x="1280" y="1305" width="440" height="48" fill="#345ce9" rx="12" />
+  <rect x="1280" y="1340" width="440" height="13" fill="#345ce9" rx="0" />
+  <text x="1298" y="1336" fill="#ffffff" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">QUIZ_ATTEMPTS</text>
+  <rect x="1281" y="1358" width="438" height="27" fill="#f6f8fc" rx="0" />
+  <text x="1297" y="1377" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">attempt_id</text>
+  <text x="1569" y="1377" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">INTEGER</text>
+  <text x="1702" y="1377" fill="#345ce9" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end">PK</text>
+  <text x="1297" y="1405" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">user_id</text>
+  <text x="1569" y="1405" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">INTEGER</text>
+  <text x="1702" y="1405" fill="#345ce9" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end">FK</text>
+  <rect x="1281" y="1414" width="438" height="27" fill="#f6f8fc" rx="0" />
+  <text x="1297" y="1433" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">session_id</text>
+  <text x="1569" y="1433" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">INTEGER</text>
+  <text x="1702" y="1433" fill="#345ce9" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end">FK</text>
+  <text x="1297" y="1461" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">started_at</text>
+  <text x="1569" y="1461" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">TEXT</text>
+  <text x="1702" y="1461" fill="#345ce9" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end" />
+  <rect x="1281" y="1470" width="438" height="27" fill="#f6f8fc" rx="0" />
+  <text x="1297" y="1489" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">deadline</text>
+  <text x="1569" y="1489" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">TEXT</text>
+  <text x="1702" y="1489" fill="#345ce9" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end" />
+  <text x="1297" y="1517" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">submitted_at</text>
+  <text x="1569" y="1517" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">TEXT</text>
+  <text x="1702" y="1517" fill="#345ce9" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end" />
+  <text x="1297" y="1551" fill="#6e7c90" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">UNIQUE: (user_id, session_id)</text>
+  <text x="1297" y="1575" fill="#6e7c90" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">Deadline stays fixed after quiz start</text>
+  <rect x="680" y="1700" width="440" height="298" fill="#ffffff" rx="12" stroke="#d8e1ec" stroke-width="1" />
+  <rect x="680" y="1700" width="440" height="48" fill="#345ce9" rx="12" />
+  <rect x="680" y="1735" width="440" height="13" fill="#345ce9" rx="0" />
+  <text x="698" y="1731" fill="#ffffff" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">QUIZ_ATTEMPT_ITEMS</text>
+  <rect x="681" y="1753" width="438" height="27" fill="#f6f8fc" rx="0" />
+  <text x="697" y="1772" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">attempt_id</text>
+  <text x="969" y="1772" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">INTEGER</text>
+  <text x="1102" y="1772" fill="#345ce9" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end">PK,FK</text>
+  <text x="697" y="1800" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">question_id</text>
+  <text x="969" y="1800" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">INTEGER</text>
+  <text x="1102" y="1800" fill="#345ce9" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end">PK,FK</text>
+  <rect x="681" y="1809" width="438" height="27" fill="#f6f8fc" rx="0" />
+  <text x="697" y="1828" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">position</text>
+  <text x="969" y="1828" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">INTEGER</text>
+  <text x="1102" y="1828" fill="#345ce9" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end" />
+  <text x="697" y="1856" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">question_text</text>
+  <text x="969" y="1856" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">TEXT</text>
+  <text x="1102" y="1856" fill="#345ce9" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end" />
+  <rect x="681" y="1865" width="438" height="27" fill="#f6f8fc" rx="0" />
+  <text x="697" y="1884" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">options_json</text>
+  <text x="969" y="1884" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">TEXT</text>
+  <text x="1102" y="1884" fill="#345ce9" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end" />
+  <text x="697" y="1912" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">correct_option_id</text>
+  <text x="969" y="1912" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">INTEGER</text>
+  <text x="1102" y="1912" fill="#345ce9" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end">FK</text>
+  <text x="697" y="1946" fill="#6e7c90" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">PK: (attempt_id, question_id)</text>
+  <text x="697" y="1970" fill="#6e7c90" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">UNIQUE: (attempt_id, position)</text>
+  <rect x="1280" y="1700" width="440" height="242" fill="#ffffff" rx="12" stroke="#d8e1ec" stroke-width="1" />
+  <rect x="1280" y="1700" width="440" height="48" fill="#345ce9" rx="12" />
+  <rect x="1280" y="1735" width="440" height="13" fill="#345ce9" rx="0" />
+  <text x="1298" y="1731" fill="#ffffff" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">QUIZ_RESPONSES</text>
+  <rect x="1281" y="1753" width="438" height="27" fill="#f6f8fc" rx="0" />
+  <text x="1297" y="1772" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">attempt_id</text>
+  <text x="1569" y="1772" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">INTEGER</text>
+  <text x="1702" y="1772" fill="#345ce9" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end">PK,FK</text>
+  <text x="1297" y="1800" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">question_id</text>
+  <text x="1569" y="1800" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">INTEGER</text>
+  <text x="1702" y="1800" fill="#345ce9" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end">PK,FK</text>
+  <rect x="1281" y="1809" width="438" height="27" fill="#f6f8fc" rx="0" />
+  <text x="1297" y="1828" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">selected_option_id</text>
+  <text x="1569" y="1828" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">INTEGER</text>
+  <text x="1702" y="1828" fill="#345ce9" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end">FK</text>
+  <text x="1297" y="1856" fill="#28394e" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">answered_at</text>
+  <text x="1569" y="1856" fill="#7c8a9e" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">TEXT</text>
+  <text x="1702" y="1856" fill="#345ce9" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end" />
+  <text x="1297" y="1890" fill="#6e7c90" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">PK: (attempt_id, question_id)</text>
+  <text x="1297" y="1914" fill="#6e7c90" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">Selected option may be NULL</text>
+  <text x="80" y="1575" fill="#345ce9" font-family="Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">HOW TO READ</text>
+  <text x="80" y="1608" fill="#6e7c90" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">PK = primary key</text>
+  <text x="80" y="1636" fill="#6e7c90" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">FK = foreign key</text>
+  <text x="80" y="1664" fill="#6e7c90" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">UK = unique key</text>
+  <text x="80" y="1692" fill="#6e7c90" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">1 = one; 0..1 = optional one</text>
+  <text x="80" y="1720" fill="#6e7c90" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">0..N = zero or more records</text>
+  <text x="80" y="1748" fill="#6e7c90" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Arrows: referenced → dependent</text>
+  <text x="80" y="1776" fill="#6e7c90" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Composite links use both columns.</text>
+  <text x="80" y="1804" fill="#6e7c90" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">APP_SETTINGS is independent.</text>
+  <text x="80" y="2108" fill="#6e7c90" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">QUIZ_RESPONSES references (attempt_id, question_id) and (question_id, selected_option_id).</text>
+  <text x="80" y="2135" fill="#6e7c90" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">QUIZ_ATTEMPT_ITEMS references (question_id, correct_option_id). Selected options can be blank; correct options cannot.</text>
+  <text x="80" y="2164" fill="#6e7c90" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">Core data and sample answers are preserved. The web interface stores new attempts and answers in its own related tables.</text>
+</svg>

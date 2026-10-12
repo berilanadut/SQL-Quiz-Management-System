@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+    <div class="empty-state">
+        <span class="eyebrow">
+            {{ error.code }}
+        </span>
+        <h1>
+            Unable to complete this action
+        </h1>
+        <p>
+            {{ error.description }}
+        </p>
+        <a class="button primary" href="{{ url_for('index') }}">
+            Back to home
+        </a>
+    </div>
+{% endblock %}

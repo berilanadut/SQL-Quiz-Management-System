@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.quiz-secret
+*.before_ui.db
+*.db-journal
+.DS_Store

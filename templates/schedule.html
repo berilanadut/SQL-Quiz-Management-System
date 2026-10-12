@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% block content %}
+    <a class="subtle-link" href="{{ url_for('admin_dashboard') }}">
+        ← All sessions
+    </a>
+    <div class="page-heading">
+        <div>
+            <span class="eyebrow">
+                SESSION #{{ quiz.session_id }}
+            </span>
+            <h1>
+                {{ quiz.title }}
+            </h1>
+            <p>
+                Set the date range, quiz duration, and question list.
+            </p>
+        </div>
+        <span class="pill neutral">
+            {{ assigned|length }} questions
+        </span>
+    </div>
+    <div class="split-layout">
+        <section class="panel form-panel">
+            <h2>
+                Quiz schedule
+            </h2>
+            <p class="muted">
+                All dates are saved in Istanbul time (UTC+3).
+            </p>
+            <form method="post" class="stack">
+                <input type="hidden" name="csrf" value="{{ csrf }}">
+                <input type="hidden" name="action" value="schedule">
+                <label>
+                    Opening date and time
+                    <input type="datetime-local" name="opens_at" required value="{{ schedule.opens_at|dateinput if schedule else '' }}">
+                </label>
+                <label>
+                    Closing date and time
+                    <input type="datetime-local" name="closes_at" required value="{{ schedule.closes_at|dateinput if schedule else '' }}">
+                </label>
+                <label>
+                    Quiz duration (minutes)
+                    <input type="number" name="duration_minutes" min="1" max="600" required value="{{ schedule.duration_minutes if schedule else 30 }}">
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" name="published" {{ 'checked' if schedule and schedule.published }}>
+                    Publish to students
+                </label>
+                <button class="button primary">
+                    Save schedule →
+                </button>
+            </form>
+            <div class="small-note">
+                Students get the shorter of the quiz duration or the time until closing. Schedule changes apply to new attempts; existing deadlines remain fixed.
+            </div>
+        </section>
+        <section class="panel form-panel">
+            <div class="section-heading">
+                <h2>
+                    Session questions
+                </h2>
+                <a class="text-link" href="{{ url_for('admin_questions') }}">
+                    + New question
+                </a>
+            </div>
+            <p class="muted">
+                Selected questions are ordered by question number.
+            </p>
+            {% if locked %}
+                <div class="notice">
+                    Students have started this session. The question list is locked.
+                </div>
+            {% endif %}
+            <input class="question-filter" type="search" placeholder="Search this question list…" aria-label="Search session questions">
+            <form method="post">
+                <input type="hidden" name="csrf" value="{{ csrf }}">
+                <input type="hidden" name="action" value="questions">
+                <div class="assignment-list">
+                    {% for question in questions %}
+                        <label class="assignment-row" data-text="{{ question.question_text|lower }}">
+                            {% if locked or question.question_id in protected %}
+                                {% if question.question_id in assigned %}
+                                    <input type="hidden" name="question_ids" value="{{ question.question_id }}">
+                                {% endif %}
+                                <input type="checkbox" disabled {{ 'checked' if question.question_id in assigned }}>
+                            {% else %}
+                                <input type="checkbox" name="question_ids" value="{{ question.question_id }}" {{ 'checked' if question.question_id in assigned }}>
+                            {% endif %}
+                            <span>
+                                <b>
+                                    #{{ question.question_id }}
+                                </b>
+                                {{ question.question_text }}
+                                {% if question.question_id in protected %}
+                                    <small>
+                                        Protected because sample answers reference this question.
+                                    </small>
+                                {% endif %}
+                            </span>
+                        </label>
+                    {% endfor %}
+                </div>
+                <button class="button primary" {{ 'disabled' if locked }}>
+                    Save question list
+                </button>
+            </form>
+        </section>
+    </div>
+{% endblock %}
+{% block scripts %}
+    <script>
+        document.querySelector('.question-filter').addEventListener('input', e => {
+            const query = e.target.value.toLocaleLowerCase('en');
+            document.querySelectorAll('.assignment-row').forEach(row => {
+                row.hidden = !row.textContent.toLocaleLowerCase('en').includes(query);
+            });
+        });
+    </script>
+{% endblock %}

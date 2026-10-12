@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% block title %}
+    {{ 'Student sign in' if mode == 'student' else 'Admin setup' if mode == 'setup' else 'Admin sign in' }} · Quiz Campus
+{% endblock %}
+{% block content %}
+    <div class="auth-layout">
+        <section class="auth-story">
+            <a href="{{ url_for('login') }}" class="brand">
+                <span class="brand-icon">
+                    Q
+                </span>
+                Quiz Campus
+                <span class="brand-dot">
+                    .
+                </span>
+            </a>
+            <div>
+                <span class="eyebrow">
+                    TAKE YOUR NEXT STEP
+                </span>
+                <h1>
+                    Discover your
+                    <br>
+                    potential.
+                    <br>
+                    <em>
+                        Take the next step.
+                    </em>
+                </h1>
+                <p>
+                    Choose a session, answer the questions, and see your results.
+                    <br>
+                    Every quiz is a new chance to learn.
+                </p>
+            </div>
+            <div class="auth-illustration" aria-hidden="true">
+                <div class="illustration-orbit">
+                </div>
+                <div class="illustration-card">
+                    <span class="check-circle">
+                        ✓
+                    </span>
+                    <div>
+                        <strong>
+                            One question. One step forward.
+                        </strong>
+                        <span>
+                            Keep learning.
+                        </span>
+                    </div>
+                </div>
+                <div class="floating-mark">
+                    ?
+                </div>
+            </div>
+            <small>
+                QUIZ CAMPUS / LEARNING SPACE
+            </small>
+        </section>
+        <section class="auth-form">
+            <span class="eyebrow">
+                {{ 'WELCOME BACK' if mode == 'student' else 'YOUR ADMIN SPACE' }}
+            </span>
+            <h2>
+                {{ 'Sign in to your quizzes' if mode == 'student' else 'Set your admin password' if mode == 'setup' else 'Admin sign in' }}
+            </h2>
+            <p class="muted">
+                {{ 'Enter your registered student number to view quiz sessions.' if mode == 'student' else 'Choose a password with at least 8 characters to get started.' if mode == 'setup' else 'Manage students, questions, and quiz schedules.' }}
+            </p>
+            <form method="post" class="stack">
+                <input type="hidden" name="csrf" value="{{ csrf }}">
+                {% if mode == 'student' %}
+                    <label>
+                        Student number
+                        <input name="student_number" placeholder="e.g. 20260003" required maxlength="100" autocomplete="username" autofocus>
+                    </label>
+                {% else %}
+                    <label>
+                        {{ 'New admin password' if mode == 'setup' else 'Admin password' }}
+                        <input type="password" name="password" required {% if mode == 'setup' %}minlength="8"{% endif %} autocomplete="{{ 'new-password' if mode == 'setup' else 'current-password' }}" autofocus>
+                    </label>
+                    {% if mode == 'setup' %}
+                        <label>
+                            Confirm password
+                            <input type="password" name="password_confirm" required minlength="8" autocomplete="new-password">
+                        </label>
+                    {% endif %}
+                {% endif %}
+                <button class="button primary wide" type="submit">
+                    {{ 'View sessions' if mode == 'student' else 'Set up admin account' if mode == 'setup' else 'Open admin dashboard' }}
+                    <span>
+                        →
+                    </span>
+                </button>
+            </form>
+            <div class="auth-divider">
+            </div>
+            <a class="subtle-link" href="{{ url_for('admin_login' if mode == 'student' else 'login') }}">
+                {{ 'Admin sign in' if mode == 'student' else 'Back to student sign in' }} ↗
+            </a>
+            {% if mode == 'student' %}
+                <div class="small-note">
+                    Not registered yet? Ask your quiz administrator to add your account.
+                </div>
+            {% endif %}
+        </section>
+    </div>
+{% endblock %}

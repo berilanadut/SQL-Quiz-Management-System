@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+{% block title %}
+    {{ attempt.title }} · Quiz
+{% endblock %}
+{% block content %}
+    <div class="page-heading">
+        <div>
+            <span class="eyebrow">
+                QUIZ TIME
+            </span>
+            <h1>
+                {{ attempt.title }}
+            </h1>
+            <p>
+                Each answer is saved when selected. You can move freely between questions.
+            </p>
+        </div>
+        <div class="timer" role="timer" aria-label="Time remaining">
+            <span>
+                TIME REMAINING
+            </span>
+            <strong id="countdown">
+                --:--
+            </strong>
+        </div>
+    </div>
+    <div class="exam-layout">
+        <section class="panel exam-question">
+            {% for item in items %}
+                <div class="exam-item" data-question="{{ item.question_id }}" {{ 'hidden' if not loop.first }}>
+                    <span class="eyebrow">
+                        QUESTION {{ loop.index }} / {{ items|length }}
+                    </span>
+                    <h2>
+                        {{ item.question_text }}
+                    </h2>
+                    <div class="answer-options">
+                        {% for option in item.options %}
+                            <label class="answer-option">
+                                <input type="radio" name="q_{{ item.question_id }}" value="{{ option.option_id }}" {{ 'checked' if option.option_id == item.selected_option_id }}>
+                                <span class="option-letter">
+                                    {{ option.option_label }}
+                                </span>
+                                <span>
+                                    {{ option.option_text }}
+                                </span>
+                            </label>
+                        {% endfor %}
+                    </div>
+                    <button type="button" class="clear-answer subtle-link">
+                        Clear answer / leave blank
+                    </button>
+                </div>
+            {% endfor %}
+            <div class="exam-controls">
+                <button type="button" id="prev" class="button secondary">
+                    ← Previous
+                </button>
+                <span id="save-status" class="muted small-text" role="status">
+                    All answers saved
+                </span>
+                <button type="button" id="next" class="button primary">
+                    Next →
+                </button>
+            </div>
+        </section>
+        <aside class="panel exam-nav">
+            <h3>
+                Question navigator
+            </h3>
+            <p class="muted small-text">
+                <span id="answered-count">
+                    0
+                </span>
+                / {{ items|length }} questions answered
+            </p>
+            <div class="question-map">
+                {% for item in items %}
+                    <button type="button" class="question-number {{ 'answered' if item.selected_option_id }}" data-index="{{ loop.index0 }}">
+                        {{ loop.index }}
+                    </button>
+                {% endfor %}
+            </div>
+            <div class="map-legend">
+                <span>
+                    <i>
+                    </i>
+                    Answered
+                </span>
+                <span>
+                    <i class="unanswered">
+                    </i>
+                    Blank
+                </span>
+            </div>
+            <form id="finish-form" method="post" action="{{ url_for('finish_exam', attempt_id=attempt.attempt_id) }}">
+                <input type="hidden" name="csrf" value="{{ csrf }}">
+                <button class="button dark wide" id="finish" type="submit">
+                    Finish quiz ✓
+                </button>
+            </form>
+            <p class="small-note">
+                When time runs out, your quiz is submitted with your saved answers. Correct +1; incorrect and blank 0 points.
+            </p>
+            <noscript>
+                <div class="notice error">
+                    Enable JavaScript in your browser to save answers.
+                </div>
+            </noscript>
+        </aside>
+    </div>
+    <div id="exam-error" class="notice error" role="alert" hidden>
+    </div>
+{% endblock %}
+{% block scripts %}
+    <script>
+        window.quizConfig = {{ {
+            'deadline': deadline_timestamp,
+            'serverNow': server_now,
+            'answerUrl': url_for('save_answer', attempt_id=attempt.attempt_id),
+            'resultUrl': url_for('result', attempt_id=attempt.attempt_id)
+        }|tojson }};
+    </script>
+    <script src="{{ url_for('static', filename='exam.js') }}">
+    </script>
+{% endblock %}

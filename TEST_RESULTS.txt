@@ -1,0 +1,50 @@
+
+==================================================
+SQL QUIZ PROJECT - AUTOMATIC TEST RESULTS
+==================================================
+Test time: 2026-10-06 11:17:38
+Database: quiz.db
+queries.sql statements tested: 10
+integrity_tests.sql statements tested: 9
+Passed: 28
+Failed: 0
+Total: 28
+==================================================
+
+PASS - Users count: minimum=50, actual=50
+PASS - Sessions count: minimum=5, actual=5
+PASS - Questions count: minimum=100, actual=100
+PASS - Question options count: minimum=400, actual=400
+PASS - Session questions count: minimum=100, actual=100
+PASS - Answers exist: actual=1688
+PASS - Question option structure: invalid_questions=0
+PASS - queries.sql query 1: executed successfully, rows=6
+PASS - queries.sql query 2: executed successfully, rows=5
+PASS - queries.sql query 3: executed successfully, rows=1
+PASS - queries.sql query 4: executed successfully, rows=0
+PASS - queries.sql query 5: executed successfully, rows=5
+PASS - queries.sql query 6: executed successfully, rows=25
+PASS - queries.sql query 7: executed successfully, rows=20
+PASS - queries.sql query 8: executed successfully, rows=100
+PASS - queries.sql query 9: executed successfully, rows=3
+PASS - queries.sql query 10: executed successfully, rows=10
+PASS - Integrity test 1: FOREIGN KEY constraint failed
+PASS - Integrity test 2: FOREIGN KEY constraint failed
+PASS - Integrity test 3: FOREIGN KEY constraint failed
+PASS - Integrity test 4: UNIQUE constraint failed: answers.user_id, answers.session_id, answers.question_id
+PASS - Integrity test 5: FOREIGN KEY constraint failed
+PASS - Integrity test 6: CHECK constraint failed: status IN ('not_started', 'ongoing', 'finished')
+PASS - Integrity test 7: CHECK constraint failed: (status = 'not_started'
+            AND start_time IS NULL
+            AND end_time IS NULL)
+     OR (status = 'ongoing'
+            AND start_time IS NOT NULL
+            AND end_time IS NULL)
+     OR (status = 'finished'
+            AND start_time IS NOT NULL
+            AND end_time IS NOT NULL
+            AND end_time >= start_time)
+PASS - Integrity test 8: UNIQUE constraint failed: session_questions.session_id, session_questions.question_id
+PASS - Integrity test 9: UNIQUE constraint failed: question_options.question_id
+PASS - Foreign key check: errors=0
+PASS - SQLite integrity check: ok
